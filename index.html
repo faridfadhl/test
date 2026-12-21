@@ -918,6 +918,8 @@ body.nav-collapsed .nav{transform:translate3d(0,-110%,0)!important;opacity:0!imp
 body:not(.nav-collapsed){--nav-h:52px}
 .main-layout{box-sizing:border-box;min-height:0;padding-top:var(--nav-h);transition:padding-top .22s cubic-bezier(.4,0,.2,1)}
 
+body{min-height:0;overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -7808,6 +7810,16 @@ function toggleNavBar() {
   else if (Date.now() - _navShownAt < 700) scheduleNavHide();   // baru saja muncul karena hover → klik jangan langsung menutup
   else setNavCollapsed(true);
 }
+/* Tinggi aplikasi = tinggi layar yang benar-benar terlihat (100dvh meleset di sebagian browser HP) */
+function fitAppHeight() {
+  if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01) return;   // lagi di-zoom
+  document.querySelector('.app-shell').style.height = window.innerHeight + 'px';
+  window.scrollTo(0, 0);
+}
+['resize', 'orientationchange', 'load', 'pageshow'].forEach(ev => window.addEventListener(ev, fitAppHeight));
+fitAppHeight();
+setTimeout(fitAppHeight, 500);
+
 (function initNavAutoHide() {
   setNavCollapsed(true);   // default: tersembunyi 
   const nav = document.querySelector('.nav');
