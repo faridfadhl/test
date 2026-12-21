@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -908,13 +909,13 @@ body.nav-collapsed .nav{transform:translate3d(0,-110%,0)!important;opacity:0!imp
 
 /* MOBILE: tombol setengah bulat + kotak cari bercekung */
 @media (max-width:767px), (hover:none) and (pointer:coarse){
-  body .nav-handle{width:56px;height:38px;border:0;border-radius:0 0 28px 28px;box-shadow:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAxOCc+PHBhdGggZD0nTTIgM0gyMk01IDlIMTlNOCAxNUgxNicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+") center 13px/22px no-repeat,linear-gradient(100deg,#1f6d8c,#2fa897);touch-action:manipulation}
+  body .nav-handle{width:66px;height:34px;border:0;border-radius:0 0 33px 33px;box-shadow:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAxOCc+PHBhdGggZD0nTTIgM0gyMk01IDlIMTlNOCAxNUgxNicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+") center 9px/22px no-repeat,linear-gradient(100deg,#1f6d8c,#2fa897);touch-action:manipulation}
   body .nav-handle::after{content:"";position:absolute;left:-12px;right:-12px;top:0;bottom:-8px}
   body .nav-handle svg{display:none}
-  #page-quick .qs-hero{background:var(--bg);border:0;box-shadow:none}
+  #page-quick .qs-hero{padding-top:8px;background:var(--bg);border:0;box-shadow:none}
   #page-quick .qs-search-wrap,#page-quick div:has(>#qs-input){filter:drop-shadow(0 3px 9px rgba(0,0,0,.14))}
   #page-quick .qs-search-icon,#page-quick #qs-input~*{z-index:2}
-  #page-quick #qs-input{background:var(--surface);border:0;border-radius:999px;box-shadow:none;-webkit-mask:radial-gradient(circle 36px at 50% -7px,transparent 35px,#000 36px);mask:radial-gradient(circle 36px at 50% -7px,transparent 35px,#000 36px)}
+  #page-quick #qs-input{background:var(--surface);border:0;border-radius:999px;box-shadow:none;-webkit-mask:radial-gradient(circle 42px at 50% -8px,transparent 41px,#000 42px);mask:radial-gradient(circle 42px at 50% -8px,transparent 41px,#000 42px)}
 }
 
 /* Saat navbar tampil, hero & konten geser ke bawah (tidak ketutupan) */
@@ -5890,7 +5891,8 @@ function toggleTheme() {
 (function() {
   const saved = _LS.getItem('erp_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved ? saved === 'dark' : prefersDark);
+  applyTheme(prefersDark);   // selalu ikut tema sistem saat dibuka
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => applyTheme(e.matches));
 })();
 
 /* ════════════════════════════════════════
@@ -6559,7 +6561,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v4';
+  k.textContent = '🔒 Kunci v5';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
