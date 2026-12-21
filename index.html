@@ -906,11 +906,15 @@ body.nav-collapsed .nav-handle svg{transform:rotate(180deg)}
 .nav{will-change:transform;opacity:1;transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .22s,visibility 0s}
 body.nav-collapsed .nav{transform:translate3d(0,-110%,0)!important;opacity:0!important;visibility:hidden!important;transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .22s,visibility 0s linear .22s}
 
-/* MOBILE: handle jadi tab melengkung di tengah atas */
+/* MOBILE: tombol setengah bulat + kotak cari bercekung */
 @media (max-width:767px), (hover:none) and (pointer:coarse){
-  body .nav-handle{width:92px;height:42px;border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5MiA0Mic+PHBhdGggZD0nTTAgMEg5MkM4MiAwIDgwIDMgNzcgMTBDNzEgMjkgNjAgMzggNDYgMzhTMjEgMjkgMTUgMTBDMTIgMyAxMCAwIDAgMFonIGZpbGw9JyNmZmYnLz48cGF0aCBkPSdNOCAwSDg0Qzc5IDEgNzYgNCA3NCA5QzY5IDI0IDU5IDMzIDQ2IDMzUzIzIDI0IDE4IDlDMTYgNCAxMyAxIDggMFonIGZpbGw9JyMwZDBkMTAnLz48cGF0aCBkPSdNMzMgMTBINTlNMzcgMTZINTVNNDAgMjJINTInIHN0cm9rZT0nI2ZmZicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvc3ZnPg==") center top/92px 42px no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));touch-action:manipulation}
+  body .nav-handle{width:56px;height:38px;border:0;border-radius:0 0 28px 28px;box-shadow:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAxOCc+PHBhdGggZD0nTTIgM0gyMk01IDlIMTlNOCAxNUgxNicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+") center 13px/22px no-repeat,linear-gradient(100deg,#1f6d8c,#2fa897);touch-action:manipulation}
+  body .nav-handle::after{content:"";position:absolute;left:-12px;right:-12px;top:0;bottom:-8px}
   body .nav-handle svg{display:none}
-  .app-shell::before{content:"";position:fixed;left:0;right:0;top:var(--nav-h);height:7px;z-index:240;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 50% 0,#000 0,rgba(0,0,0,.45) 60%,rgba(0,0,0,.25) 100%);transition:top .22s cubic-bezier(.4,0,.2,1)}
+  #page-quick .qs-hero{background:var(--bg);border:0;box-shadow:none}
+  #page-quick .qs-search-wrap,#page-quick div:has(>#qs-input){filter:drop-shadow(0 3px 9px rgba(0,0,0,.14))}
+  #page-quick .qs-search-icon,#page-quick #qs-input~*{z-index:2}
+  #page-quick #qs-input{background:var(--surface);border:0;border-radius:999px;box-shadow:none;-webkit-mask:radial-gradient(circle 36px at 50% -7px,transparent 35px,#000 36px);mask:radial-gradient(circle 36px at 50% -7px,transparent 35px,#000 36px)}
 }
 
 /* Saat navbar tampil, hero & konten geser ke bawah (tidak ketutupan) */
@@ -6555,7 +6559,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v3';
+  k.textContent = '🔒 Kunci v4';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
@@ -6655,6 +6659,7 @@ function updateQsTabState() {
 })();
 
 // Input blur → tutup search
+if (window.matchMedia('(max-width:767px)').matches) document.getElementById('qs-input').placeholder = 'Cari…';
 (function initQsInputBlur() {
   const inp = document.getElementById('qs-input');
   if (!inp) return;
