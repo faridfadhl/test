@@ -906,12 +906,11 @@ body.nav-collapsed .nav-handle svg{transform:rotate(180deg)}
 .nav{will-change:transform;opacity:1;transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .22s,visibility 0s}
 body.nav-collapsed .nav{transform:translate3d(0,-110%,0)!important;opacity:0!important;visibility:hidden!important;transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .22s,visibility 0s linear .22s}
 
-/* MOBILE: handle jadi tombol ngambang berlogo */
+/* MOBILE: handle jadi tab melengkung di tengah atas */
 @media (max-width:767px), (hover:none) and (pointer:coarse){
-  body .nav-handle{top:auto!important;left:auto;right:20px;bottom:calc(128px + env(safe-area-inset-bottom,0px));transform:none;width:60px;height:60px;border-radius:50%;border:2px solid var(--nav-border);background:#fff url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHdpZHRoPSIzOC40NzQ0bW0iIGhlaWdodD0iMzUuMTI1Nm1tIiB2ZXJzaW9uPSIxLjEiIHN0eWxlPSJzaGFwZS1yZW5kZXJpbmc6Z2VvbWV0cmljUHJlY2lzaW9uOyB0ZXh0LXJlbmRlcmluZzpnZW9tZXRyaWNQcmVjaXNpb247IGltYWdlLXJlbmRlcmluZzpvcHRpbWl6ZVF1YWxpdHk7IGZpbGwtcnVsZTpldmVub2RkOyBjbGlwLXJ1bGU6ZXZlbm9kZCIKdmlld0JveD0iMCAwIDM4NDcuNDQgMzUxMi41NiIKIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIgogeG1sbnM6eG9kbT0iaHR0cDovL3d3dy5jb3JlbC5jb20vY29yZWxkcmF3L29kbS8yMDAzIj4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+CiAgIDwhW0NEQVRBWwogICAgLmZpbDMge2ZpbGw6IzM0QjBCNTtmaWxsLXJ1bGU6bm9uemVyb30KICAgIC5maWwxIHtmaWxsOiM2NUMyQ0I7ZmlsbC1ydWxlOm5vbnplcm99CiAgICAuZmlsMCB7ZmlsbDojRDY1NTRBO2ZpbGwtcnVsZTpub256ZXJvfQogICAgLmZpbDIge2ZpbGw6I0ZDQzg3MDtmaWxsLXJ1bGU6bm9uemVyb30KICAgXV0+CiAgPC9zdHlsZT4KIDwvZGVmcz4KIDxnIGlkPSJMYXllcl94MDAyMF8xIj4KICA8bWV0YWRhdGEgaWQ9IkNvcmVsQ29ycElEXzBDb3JlbC1MYXllciIvPgogIDxnIGlkPSJfMjEwOTc2MjI0NDQ2NCI+CiAgIDxwb2x5Z29uIGNsYXNzPSJmaWwwIiBwb2ludHM9IjQ3My45MSwyMTc5Ljg2IDEyMTIuMjQsMjc2My43NSA0NzMuOTEsMjMzNC4zOCA0NzMuOTEsMjc1OS4yMiAxODMyLjY4LDM1MTkuNjkgMTgzMi42OCwyNjM0LjU1IDExMjYuOTUsMjE2NS44NSAxODMyLjY4LDI0ODAuMDggMTgzMi42OCwxOTk4Ljc4IDQ3My45MSwxMjM4LjM1ICIvPgogICA8cG9seWdvbiBjbGFzcz0iZmlsMSIgcG9pbnRzPSIyNDgyLjU0LDcuMTMgMzg0Ni45MSw3NjQuNDIgMzQyOS40Niw5OTguMDUgMjA3MC43MiwyMzcuNjEgIi8+CiAgIDxwb2x5Z29uIGNsYXNzPSJmaWwxIiBwb2ludHM9IjEzNjMuODIsNy4xMyAtMC41NCw3NjQuNDIgNDE2LjkxLDk5OC4wNSAxNzc1LjY1LDIzNy42MSAiLz4KICAgPHBhdGggY2xhc3M9ImZpbDIiIGQ9Ik0zMTAwLjgyIDI0MTEuNjlsLTc0Ny42NyA0OTkuNjIgMC4xNCAtMTUwLjQ2IDc0Ny41MyAtMzQ5LjE2em0wIC01MDAuMzlsLTc0Ny42NyA1MDkuMDkgMC4xOCAtMTUwLjQ4IDc0Ny40OSAtMzU4LjYxem0tMTA5MC43NCAxNjA4LjM5bDEzNTguNzMgLTc2MC40NyAwIC0xNTIwLjg2IC0xMzU4LjczIDc2MC40MyAwIDE1MjAuOXoiLz4KICAgPHBvbHlnb24gY2xhc3M9ImZpbDMiIHBvaW50cz0iNTYyLjYxLDEwODkuNDEgMTkyMS4zNiwxODQ5Ljg0IDE5MjEuMzYsMzI4Ljk5ICIvPgogICA8cG9seWdvbiBjbGFzcz0iZmlsMSIgcG9pbnRzPSIzMjgwLjEyLDEwODkuNDEgMTkyMS4zOSwzMjguOTkgMTkyMS4zNywzMjguOTkgMTkyMS4zNywxODQ5Ljg0IDE5MjEuMzksMTg0OS44NSAiLz4KICA8L2c+CiA8L2c+Cjwvc3ZnPgo=") center/40px 40px no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.28);touch-action:manipulation}
+  body .nav-handle{width:92px;height:42px;border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA5MiA0Mic+PHBhdGggZD0nTTAgMEg5MkM4MiAwIDgwIDMgNzcgMTBDNzEgMjkgNjAgMzggNDYgMzhTMjEgMjkgMTUgMTBDMTIgMyAxMCAwIDAgMFonIGZpbGw9JyNmZmYnLz48cGF0aCBkPSdNOCAwSDg0Qzc5IDEgNzYgNCA3NCA5QzY5IDI0IDU5IDMzIDQ2IDMzUzIzIDI0IDE4IDlDMTYgNCAxMyAxIDggMFonIGZpbGw9JyMwZDBkMTAnLz48cGF0aCBkPSdNMzMgMTBINTlNMzcgMTZINTVNNDAgMjJINTInIHN0cm9rZT0nI2ZmZicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvc3ZnPg==") center top/92px 42px no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));touch-action:manipulation}
   body .nav-handle svg{display:none}
-  body .nav-handle:active{transform:scale(.92)}
-  body:not(.nav-collapsed) .nav-handle{border-color:var(--psa)}
+  .app-shell::before{content:"";position:fixed;left:0;right:0;top:var(--nav-h);height:7px;z-index:240;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 50% 0,#000 0,rgba(0,0,0,.45) 60%,rgba(0,0,0,.25) 100%);transition:top .22s cubic-bezier(.4,0,.2,1)}
 }
 
 /* Saat navbar tampil, hero & konten geser ke bawah (tidak ketutupan) */
@@ -6556,7 +6555,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v2';
+  k.textContent = '🔒 Kunci v3';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
