@@ -952,12 +952,12 @@ body{min-height:0;overflow:hidden}
   #page-quick #qs-input{background:var(--surface);border:0;border-radius:999px;box-shadow:0 3px 9px rgba(0,0,0,.14)}
 }
 
-/* Tutup modal Input: di HP pindah ke bawah, di samping Reset */
-.modal-close-foot{display:none}
-@media (max-width:767px){
-  #modal-input .modal-close-head{display:none}
-  #modal-input .modal-close-foot{display:inline-flex}
-}
+/* Tombol tutup modal Input: ✕ di pojok kanan atas (semua ukuran layar), tombol "Tutup" di bawah dihilangkan */
+.modal-close-foot{display:none!important}
+#modal-input .modal-close-head{display:inline-flex!important}
+
+/* Saat modal Input / Add Item terbuka, hamburger disembunyikan; otomatis muncul lagi setelah modal ditutup */
+html body:has(#modal-input.open) .nav-menu-wrap{display:none!important}
 
 /* HP: kotak cari Database disamakan dengan kotak cari Pencarian Cepat */
 @media (max-width:599px){
@@ -1873,7 +1873,6 @@ body{min-height:0;overflow:hidden}
       <div class="btn-row">
         <button class="btn btn-success" onclick="saveEntry()" style="flex:1">✅ Simpan</button>
         <button class="btn btn-ghost" onclick="clearForm()">🗑 Reset</button>
-        <button class="btn btn-ghost modal-close-foot" onclick="closeModal('modal-input')">✕ Tutup</button>
       </div>
     </div>
   </div>
@@ -6645,7 +6644,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v13.1';
+  k.textContent = '🔒 Kunci v13.2';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
