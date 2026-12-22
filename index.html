@@ -957,6 +957,12 @@ body{min-height:0;overflow:hidden}
 #modal-input .modal-close-head{display:inline-flex!important}
 
 /* Saat modal Input / Add Item atau Edit Entry terbuka, hamburger disembunyikan; otomatis muncul lagi setelah modal ditutup */
+/* Badge ☁ Tersinkron & 🔒 Kunci turun ke bawah modal Add Item / Edit Entry (modal jadi layer paling atas) */
+html body:has(#modal-input.open) #sync-badge,
+html body:has(#modal-input.open) #lock-btn,
+html body:has(#modal-edit.open) #sync-badge,
+html body:has(#modal-edit.open) #lock-btn{z-index:150!important}
+
 html body:has(#modal-input.open) .nav-menu-wrap,
 html body:has(#modal-edit.open) .nav-menu-wrap{display:none!important}
 
@@ -6645,7 +6651,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v13.3';
+  k.textContent = '🔒 Kunci v13.4';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
