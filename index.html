@@ -6585,7 +6585,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v9';
+  k.textContent = '🔒 Kunci v10';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
@@ -6669,8 +6669,8 @@ function updateQsTabState() {
     if (window.innerWidth >= 768 || _qsSearchOpen) return;
     // abaikan klik di hero sendiri dan elemen interaktif
     if (e.target.closest('#page-quick .qs-hero, button, a, input, select')) return;
-    // ketuk di area hasil (kartu, jarak antar kartu, jumlah hasil) → JANGAN buka keyboard; hanya status kosong yang boleh
-    if (e.target.closest('#qs-results-wrap') && !e.target.closest('.qs-empty, .qs-empty-text')) return;
+    // ada hasil → ketuk di area hasil JANGAN buka keyboard; saat kosong (.qs-idle) ketuk di mana saja buka keyboard
+    if (e.target.closest('#qs-results-wrap') && !document.querySelector('#qs-results .qs-idle')) return;
     openQsSearch();
   }, true);  // capture phase agar tidak diblok oleh stopPropagation
 
