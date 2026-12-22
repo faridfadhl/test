@@ -979,17 +979,23 @@ body{min-height:0;overflow:hidden}
   #all-search-brute .search-wrap input{padding-left:16px!important}
 }
 @media (max-width:599px){
+  /* ☰ sejajar dengan tepi dalam card (tidak melewati garis merah) dan tidak menempel ke baris ukuran */
+  html body:has(#page-all.active) .nav-menu-wrap{right:26px!important}
+  #page-all .card-header-tools,
+  #page-all .card-header-tools:has(#all-search-size[style*="flex"]){box-sizing:border-box!important;width:100%!important;padding-right:60px!important}
+  #page-all #all-search-size .size-search-row{width:100%;min-width:0}
   /* satu baris: [switch] [P] x [L] x [T] ± [1]  — ☰ tetap di kanan (padding-right 54px sudah ada) */
   #page-all .card-header-tools{flex-wrap:nowrap!important}
   #page-all #all-search-size{flex:1 1 0!important;min-width:0!important;width:auto!important;order:0!important}
   #page-all #all-search-size .size-search-row{display:flex;flex-wrap:nowrap!important;gap:5px;overflow:visible!important;align-items:center;justify-content:flex-start}
   #page-all #all-search-size .size-search-row > input[type=number],
   #page-all #all-search-size .size-tol-wrap input[type=number]{
-    flex:0 1 44px!important;width:44px!important;min-width:0!important;height:40px;padding:0 2px;
+    flex:1 1 0!important;max-width:46px!important;width:auto!important;min-width:0!important;height:40px;padding:0 2px;
     text-align:center;font-size:16px;font-weight:600;
     border:1.5px solid var(--border2);border-radius:10px;background:var(--surface);
     box-shadow:0 2px 6px rgba(0,0,0,.08)}
   #page-all #all-search-size .size-sep-label{font-size:11px;padding:0;flex-shrink:0}
+  #page-all #all-search-size .size-tol-wrap input[type=number]{flex:0 0 auto!important;width:42px!important}
   #page-all #all-search-size .size-tol-wrap{flex:0 0 auto;margin:0!important;gap:4px}
   #page-all #all-search-size .size-tol-wrap label{font-size:13px;margin:0}
   #page-all #all-search-size .size-tol-wrap span,   /* tulisan "cm" */
@@ -6639,7 +6645,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v13';
+  k.textContent = '🔒 Kunci v13.1';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
