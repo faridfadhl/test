@@ -4949,6 +4949,37 @@ function renderQuickSearch() {
 }
 
 
+// Badge 🔗 kode pasangan (bundle/link) untuk kolom kode — dipakai semua mode pencarian
+function buildBundleSibling(e, db) {
+  let bundleSibling = '';
+    if (e.bundle_id) {
+      const sib = [...(db.PSA||[]), ...(db.PSB||[])].find(s => s.bundle_id === e.bundle_id && String(s.id) !== String(e.id));
+      if (sib) {
+        const sibCls = sib.category === 'PSA' ? 'psa' : 'psb';
+        bundleSibling = `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${sib.newCode}</div>`;
+      }
+    } else if (e.link_id) {
+      const linked = [...(db.PSA||[]), ...(db.PSB||[])].filter(s => s.link_id === e.link_id && String(s.id) !== String(e.id));
+      if (linked.length) {
+        if (e.link_role !== 'utama') {
+          // Item ini adalah variant/pelengkap — hanya tampilkan item utama
+          const main = linked.find(s => s.link_role === 'utama');
+          if (main) {
+            const mainCls = main.category === 'PSA' ? 'psa' : 'psb';
+            bundleSibling = `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${main.newCode}</div>`;
+          }
+        } else {
+          // Item ini adalah item utama — tampilkan semua variant/pelengkap
+          bundleSibling = linked.map(s => {
+            const sibCls = s.category === 'PSA' ? 'psa' : 'psb';
+            return `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${s.newCode}</div>`;
+          }).join('');
+        }
+      }
+    }
+  return bundleSibling;
+}
+
 function renderTable(cat) {
   const db = loadDB();
   // For ALL table: hanya pakai text search kalau mode 'text'
@@ -5034,6 +5065,7 @@ function renderTable(cat) {
       const isInactive = e.status === 'inactive';
       const rowOpacity = isInactive ? 'opacity:.45;' : '';
       const inactiveBadge = isInactive ? `<span style="font-size:9px;font-weight:700;background:var(--orange-light);color:var(--orange);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle">NONAKTIF</span>` : '';
+      const bundleSibling = buildBundleSibling(e, db);
       const isChecked = _selectedIds.has(String(e.id));
       const checkedRowStyle = isChecked ? 'background:var(--psa-light)!important;' : '';
       return `<tr class="clickable-row" style="${rowOpacity}${checkedRowStyle}" onclick="openInfoPopup('${e.category}','${e.id}',event)">
@@ -5043,7 +5075,7 @@ function renderTable(cat) {
             ${offset + i + 1}
           </label>
         </td>
-        <td class="code-col" style="color:var(--${cls})">${e.newCode||'—'}${inactiveBadge}</td>
+        <td class="code-col" style="color:var(--${cls})">${e.newCode||'—'}${inactiveBadge}${bundleSibling}</td>
         <td class="code-col">${e.oldCode||'—'}</td>
         <td class="mono">${ukuranFmt}</td>
         <td style="font-weight:600">${e.model||'—'}</td>
@@ -5195,32 +5227,7 @@ function renderTable(cat) {
     const isInactive = e.status === 'inactive';
     const rowOpacity = isInactive ? 'opacity:.45;' : '';
     const inactiveBadge = isInactive ? `<span style="font-size:9px;font-weight:700;background:var(--orange-light);color:var(--orange);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle">NONAKTIF</span>` : '';
-    let bundleSibling = '';
-    if (e.bundle_id) {
-      const sib = [...(db.PSA||[]), ...(db.PSB||[])].find(s => s.bundle_id === e.bundle_id && String(s.id) !== String(e.id));
-      if (sib) {
-        const sibCls = sib.category === 'PSA' ? 'psa' : 'psb';
-        bundleSibling = `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${sib.newCode}</div>`;
-      }
-    } else if (e.link_id) {
-      const linked = [...(db.PSA||[]), ...(db.PSB||[])].filter(s => s.link_id === e.link_id && String(s.id) !== String(e.id));
-      if (linked.length) {
-        if (e.link_role !== 'utama') {
-          // Item ini adalah variant/pelengkap — hanya tampilkan item utama
-          const main = linked.find(s => s.link_role === 'utama');
-          if (main) {
-            const mainCls = main.category === 'PSA' ? 'psa' : 'psb';
-            bundleSibling = `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${main.newCode}</div>`;
-          }
-        } else {
-          // Item ini adalah item utama — tampilkan semua variant/pelengkap
-          bundleSibling = linked.map(s => {
-            const sibCls = s.category === 'PSA' ? 'psa' : 'psb';
-            return `<div style="text-align:center;font-size:11px;font-weight:700;color:var(--orange);margin-top:2px">🔗 ${s.newCode}</div>`;
-          }).join('');
-        }
-      }
-    }
+    const bundleSibling = buildBundleSibling(e, db);
     const isChecked = _selectedIds.has(String(e.id));
     const checkedRowStyle = isChecked ? 'background:var(--psa-light)!important;' : '';
     return `<tr class="clickable-row" style="${rowHighlight}${rowOpacity}${checkedRowStyle}" onclick="openInfoPopup('${e.category}','${e.id}',event)">
@@ -6585,7 +6592,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v10';
+  k.textContent = '🔒 Kunci v11';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
