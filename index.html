@@ -952,6 +952,25 @@ body{min-height:0;overflow:hidden}
   #page-quick #qs-input{background:var(--surface);border:0;border-radius:999px;box-shadow:0 3px 9px rgba(0,0,0,.14)}
 }
 
+/* Tutup modal Input: di HP pindah ke bawah, di samping Reset */
+.modal-close-foot{display:none}
+@media (max-width:767px){
+  #modal-input .modal-close-head{display:none}
+  #modal-input .modal-close-foot{display:inline-flex}
+}
+
+/* HP: kotak cari Database disamakan dengan kotak cari Pencarian Cepat */
+@media (max-width:599px){
+  #brute-badge{display:none!important}
+  #all-search-brute{position:relative}
+  #all-search-brute .search-wrap{min-width:0}
+  #all-search-brute .search-icon{left:13px;font-size:16px;opacity:.6}
+  #all-search-brute .search-wrap input{width:100%;font-size:16px;font-weight:700;padding:11px 44px 11px 40px!important;border-radius:999px;border:0!important;background:var(--surface);color:var(--text);box-shadow:0 3px 9px rgba(0,0,0,.14)}
+  #all-search-brute .search-wrap input:focus{outline:none;box-shadow:0 3px 9px rgba(0,0,0,.14),0 0 0 2px var(--psa)}
+  #all-search-brute > button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0!important;border:none!important;border-radius:50%;background:var(--surface2)!important;color:var(--text3)!important;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  #all-search-brute:has(#search-brute:placeholder-shown) > button{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1682,7 +1701,7 @@ body{min-height:0;overflow:hidden}
       <div class="modal-handle"></div>
       <div style="display:flex;align-items:center;justify-content:space-between">
         <div class="modal-title" id="modal-input-title">➕ Add Item</div>
-        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-input')" style="padding:5px 10px">✕</button>
+        <button class="btn btn-ghost btn-sm modal-close-head" onclick="closeModal('modal-input')" style="padding:5px 10px">✕</button>
       </div>
     </div>
 
@@ -1823,6 +1842,7 @@ body{min-height:0;overflow:hidden}
       <div class="btn-row">
         <button class="btn btn-success" onclick="saveEntry()" style="flex:1">✅ Simpan</button>
         <button class="btn btn-ghost" onclick="clearForm()">🗑 Reset</button>
+        <button class="btn btn-ghost modal-close-foot" onclick="closeModal('modal-input')">✕ Tutup</button>
       </div>
     </div>
   </div>
@@ -6594,7 +6614,7 @@ function confirmDuplicate() {
 (function(){
   const k = document.createElement('div');
   k.id = 'lock-btn';
-  k.textContent = '🔒 Kunci v12';
+  k.textContent = '🔒 Kunci v13';
   k.onclick = lockApp;
   k.title = 'Logout & hapus cache data di perangkat ini';
   k.style.cssText = 'position:fixed;left:10px;bottom:42px;z-index:9998;color:#fff;background:#475569;font:600 12px sans-serif;padding:5px 10px;border-radius:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.25)';
@@ -6697,6 +6717,7 @@ function updateQsTabState() {
 
 // Input blur → tutup search
 if (window.matchMedia('(max-width:767px)').matches) document.getElementById('qs-input').placeholder = 'Cari…';
+if (window.matchMedia('(max-width:599px)').matches) { const _sb = document.getElementById('search-brute'); if (_sb) _sb.placeholder = 'Cari semua field…'; }
 (function initQsInputBlur() {
   const inp = document.getElementById('qs-input');
   if (!inp) return;
