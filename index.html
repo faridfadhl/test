@@ -971,6 +971,29 @@ body{min-height:0;overflow:hidden}
   #all-search-brute:has(#search-brute:placeholder-shown) > button{display:none}
 }
 
+
+/* ════ MOBILE: hapus ikon 🔍/🔎 di kotak cari + sederhanakan baris cari ukuran ════ */
+@media (max-width:767px){
+  .search-icon{display:none!important}
+  .search-wrap input{padding-left:14px}
+  #all-search-brute .search-wrap input{padding-left:16px!important}
+
+  /* baris ukuran: [switch] [P] x [L] x [T] ± [1] dalam satu baris */
+  #all-search-size{flex:1 1 0;min-width:0;width:auto;order:0}
+  #all-search-size .size-search-row{flex-wrap:nowrap;gap:6px;overflow:visible;align-items:center}
+  #all-search-size .size-search-row > input[type=number],
+  #all-search-size .size-tol-wrap input[type=number]{
+    flex:1 1 0;min-width:0;width:auto!important;height:46px;padding:0 4px;
+    text-align:center;font-size:18px;font-weight:600;
+    border:1.5px solid var(--border2);border-radius:12px;background:var(--surface);
+    box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  #all-search-size .size-sep-label{font-size:11px;padding:0;flex-shrink:0}
+  #all-search-size .size-tol-wrap{flex:1 1 0;min-width:0;margin:0;gap:5px}
+  #all-search-size .size-tol-wrap label{font-size:14px;margin:0}
+  #all-search-size .size-tol-wrap span,   /* tulisan "cm" */
+  #all-search-size .size-match-badge,
+  #all-search-size .size-search-row > button{display:none!important}
+}
 </style>
 </head>
 <body>
